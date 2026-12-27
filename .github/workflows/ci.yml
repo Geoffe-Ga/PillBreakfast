@@ -37,6 +37,23 @@ jobs:
       - name: Run pre-commit
         run: pre-commit run --all-files --show-diff-on-failure
 
+  workflow-tests:
+    name: Workflow tests (iteration trigger)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test tools
+        run: pip install pytest==9.0.2 pyyaml==6.0.2
+
+      - name: Run tests
+        run: pytest tests/test_iteration_trigger.py
+
   swift:
     name: Swift (watchOS + iOS) - format & build
     runs-on: macos-15
